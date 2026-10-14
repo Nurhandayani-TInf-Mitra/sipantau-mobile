@@ -13,6 +13,7 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   bool ingatSaya = false;
+  bool _obscurePassword = true;
 
   final TextEditingController usernameController =
       TextEditingController();
@@ -188,8 +189,9 @@ class _LoginPageState extends State<LoginPage> {
                     // Input Username
                     TextField(
                       controller: usernameController,
-
+                      
                       decoration: InputDecoration(
+                        hintText: 'Masukkan username',
                         filled: true,
                         fillColor: const Color(0xFFF5DFF2),
 
@@ -223,9 +225,26 @@ class _LoginPageState extends State<LoginPage> {
                     // Input Password
                     TextField(
                       controller: passwordController,
-                      obscureText: true,
-
+                      obscureText: _obscurePassword,
                       decoration: InputDecoration(
+                        hintText: 'Masukkan password',
+                        // Icon gembok
+                        prefixIcon: const Icon(
+                          Icons.lock_outline,
+                          ),
+                          // Icon mata
+                          suffixIcon: IconButton(
+                            onPressed: () {
+                              setState(() {
+                                _obscurePassword = !_obscurePassword;
+                              });
+                            },
+                            icon: Icon(
+                              _obscurePassword
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                            ),
+                          ),
                         filled: true,
                         fillColor: const Color(0xFFF5DFF2),
 
@@ -233,8 +252,6 @@ class _LoginPageState extends State<LoginPage> {
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide.none,
                         ),
-                        prefixIcon: Icon(Icons.lock),
-
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 15,
                           vertical: 10,

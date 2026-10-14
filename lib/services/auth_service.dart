@@ -7,7 +7,7 @@ import '../models/login_response.dart';
 class AuthService {
 
   static const String baseUrl =
-      'http://192.168.1.9:9090/api/auth';
+      'http://192.168.1.10:9090/api/auth';
 
   Future<LoginResponse?> login(
     String username,
