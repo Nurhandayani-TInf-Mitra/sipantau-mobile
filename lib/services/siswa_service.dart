@@ -7,7 +7,7 @@ import 'session_service.dart';
 
 class SiswaService {
   static const String baseUrl =
-      'http://192.168.1.10:9090/api';
+      'http://192.168.1.14:9090/api';
 
   final SessionService sessionService =
       SessionService();

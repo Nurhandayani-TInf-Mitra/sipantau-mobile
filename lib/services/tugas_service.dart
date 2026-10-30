@@ -1,0 +1,49 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+import '../models/tugas.dart';
+import '../services/session_service.dart';
+
+class TugasService {
+  
+  static const String baseUrl = 'http://192.168.1.14:9090/api';
+
+  final SessionService _sessionService = SessionService();
+
+  Future<List<Tugas>> getTugas() async {
+    final token = await _sessionService.getToken();
+
+    if (token == null || token.isEmpty) {
+      throw Exception('Sesi login tidak ditemukan. Silakan login kembali.');
+    }
+
+    final response = await http.get(
+      Uri.parse('$baseUrl/tugas'),
+      headers: {
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json',
+      },
+    );
+
+    if (response.statusCode == 200) {
+      final List<dynamic> data = jsonDecode(response.body);
+
+      return data
+          .map((item) => Tugas.fromJson(item as Map<String, dynamic>))
+          .toList();
+    }
+
+    if (response.statusCode == 401) {
+      throw Exception('Sesi login telah berakhir. Silakan login kembali.');
+    }
+
+    if (response.statusCode == 403) {
+      throw Exception('Anda tidak memiliki izin untuk melihat tugas.');
+    }
+
+    throw Exception(
+      'Gagal mengambil data tugas. Kode: ${response.statusCode}',
+    );
+  }
+}

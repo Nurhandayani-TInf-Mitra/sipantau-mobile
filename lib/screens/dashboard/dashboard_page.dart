@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:sipantau_mobile/screens/absensi/absensi_page.dart';
 
 import '../../models/orang_tua.dart';
 import '../../models/siswa.dart';
 import '../../services/orang_tua_service.dart';
 import '../../services/siswa_service.dart';
+import '../../services/nilai_service.dart';
 import '../../services/session_service.dart';
 import '../profile/profile_page.dart';
 import '../splash/splash_page.dart';
 import '../change_password/change_password_page.dart';
+import '../tugas/tugas_page.dart';
+import '../nilai/nilai_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -19,6 +23,7 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> {
   final OrangTuaService orangTuaService = OrangTuaService();
   final SiswaService siswaService = SiswaService();
+  final NilaiService nilaiService = NilaiService();
   final SessionService sessionService = SessionService();
 
   OrangTua? orangTua;
@@ -121,12 +126,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 !isLoading &&
                 orangTua != null)
               Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  18,
-                  14,
-                  18,
-                  0,
-                ),
+                padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
                 child: _buildParentInformation(),
               ),
 
@@ -246,12 +246,7 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget _buildHeader() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(
-        14,
-        2,
-        14,
-        2,
-      ),
+      padding: const EdgeInsets.fromLTRB(14, 2, 14, 2),
       color: const Color(0xFFF0CBEB),
       child: Row(
         children: [
@@ -517,22 +512,50 @@ class _DashboardPageState extends State<DashboardPage> {
             _buildMenuCard(
               icon: Icons.assignment,
               title: 'Tugas',
-              backgroundColor:
-                  const Color(0xFFFAC803),
+              backgroundColor: const Color(0xFFFAC803),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => TugasPage(
+                      siswa: siswaTerpilih!,
+                    ),
+                  ),
+                );
+              }
             ),
 
             _buildMenuCard(
               icon: Icons.assessment,
               title: 'Nilai',
-              backgroundColor:
-                  const Color(0xFFB6FFAE),
+              backgroundColor: const Color(0xFFB6FFAE),
+              onTap: siswaTerpilih == null
+                  ? null
+                  : () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => NilaiPage(
+                          siswa: siswaTerpilih!,
+                        ),
+                      ),
+                    );
+                  }
             ),
 
             _buildMenuCard(
               icon: Icons.calendar_month,
               title: 'Absensi',
-              backgroundColor:
-                  const Color(0xFFFF2D55),
+              backgroundColor: const Color(0xFFFF2D55),
+              onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => AbsensiPage(
+                          siswa: siswaTerpilih!,
+                        ),
+                      ),
+                    );
+                  }
             ),
 
             _buildMenuCard(
@@ -662,6 +685,7 @@ class _DashboardPageState extends State<DashboardPage> {
     required IconData icon,
     required String title,
     required Color backgroundColor,
+    VoidCallback? onTap,
   }) {
     return Card(
       color: backgroundColor,
@@ -677,9 +701,7 @@ class _DashboardPageState extends State<DashboardPage> {
       child: InkWell(
         borderRadius:
             BorderRadius.circular(16),
-        onTap: () {
-          // Navigasi akan ditambahkan berikutnya.
-        },
+        onTap: onTap,
         child: Column(
           mainAxisAlignment:
               MainAxisAlignment.center,
