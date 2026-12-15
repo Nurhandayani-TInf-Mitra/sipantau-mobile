@@ -6,7 +6,7 @@ import '../models/absensi.dart';
 import 'session_service.dart';
 
 class AbsensiService {
-  static const String baseUrl = 'http://192.168.1.14:9090/api';
+  static const String baseUrl = 'http://192.168.100.2:9090/api';
 
   final SessionService _sessionService = SessionService();
 

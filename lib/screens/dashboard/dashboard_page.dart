@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sipantau_mobile/screens/absensi/absensi_page.dart';
+import 'package:sipantau_mobile/services/perilaku_service.dart';
 
 import '../../models/orang_tua.dart';
 import '../../models/siswa.dart';
@@ -12,6 +13,7 @@ import '../splash/splash_page.dart';
 import '../change_password/change_password_page.dart';
 import '../tugas/tugas_page.dart';
 import '../nilai/nilai_page.dart';
+import '../perilaku/perilaku_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -24,6 +26,7 @@ class _DashboardPageState extends State<DashboardPage> {
   final OrangTuaService orangTuaService = OrangTuaService();
   final SiswaService siswaService = SiswaService();
   final NilaiService nilaiService = NilaiService();
+  final PerilakuService perilakuService = PerilakuService();
   final SessionService sessionService = SessionService();
 
   OrangTua? orangTua;
@@ -561,8 +564,17 @@ class _DashboardPageState extends State<DashboardPage> {
             _buildMenuCard(
               icon: Icons.psychology,
               title: 'Perilaku',
-              backgroundColor:
-                  const Color(0xFF09B1FF),
+              backgroundColor: const Color(0xFF09B1FF),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => PerilakuPage(
+                      siswa: siswaTerpilih!,
+                    ),
+                  ),
+                );
+              }
             ),
           ],
         ),

@@ -7,7 +7,7 @@ import 'session_service.dart';
 
 class OrangTuaService {
   static const String baseUrl =
-      'http://192.168.1.14:9090/api';
+      'http://192.168.100.2:9090/api';
 
   final SessionService sessionService =
       SessionService();
