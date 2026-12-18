@@ -14,6 +14,7 @@ import '../change_password/change_password_page.dart';
 import '../tugas/tugas_page.dart';
 import '../nilai/nilai_page.dart';
 import '../perilaku/perilaku_page.dart';
+import '../../widgets/ai_analisis_card.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -488,6 +489,14 @@ class _DashboardPageState extends State<DashboardPage> {
         _buildStudentCard(
           siswa,
           showArrow: false,
+        ),
+
+        const SizedBox(height: 16),
+
+        // Analisis AI untuk anak yang sedang dipilih.
+        AiAnalisisCard(
+          key: ValueKey(siswa.nis),
+          siswa: siswa,
         ),
 
         const SizedBox(height: 24),

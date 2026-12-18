@@ -73,11 +73,33 @@ class NilaiService {
     if (response.statusCode == 200) {
       final List<dynamic> data = jsonDecode(response.body);
 
-      return data
+      final daftarNilai = data
           .map((item) => NilaiTugas.fromJson(
                 item as Map<String, dynamic>,
               ))
           .toList();
+
+      // Urutkan deadline dari terbaru ke terlama.
+      daftarNilai.sort((a, b) {
+        final deadlineA = DateTime.tryParse(a.deadline);
+        final deadlineB = DateTime.tryParse(b.deadline);
+
+        if (deadlineA == null && deadlineB == null) {
+          return 0;
+        }
+
+        if (deadlineA == null) {
+          return 1;
+        }
+
+        if (deadlineB == null) {
+          return -1;
+        }
+
+        return deadlineB.compareTo(deadlineA);
+      });
+
+      return daftarNilai;
     }
 
     if (response.statusCode == 401) {
